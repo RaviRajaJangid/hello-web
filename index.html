@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hello World — Live on Domain</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body { background-color: #0b1322; color: #f8fafc; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; }
+    .card { background: #152238; border: 1px solid #1e293b; border-radius: 16px; padding: 40px; max-width: 520px; width: 100%; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    h1 { font-size: 2.2rem; color: #38bdf8; margin-bottom: 12px; }
+    p { color: #94a3b8; font-size: 1rem; line-height: 1.6; margin-bottom: 24px; }
+    button { background: #38bdf8; color: #0b1322; font-weight: 700; border: none; padding: 12px 24px; border-radius: 8px; font-size: 1rem; cursor: pointer; transition: all 0.2s ease; }
+    button:hover { background: #7dd3fc; transform: translateY(-1px); }
+    .response-box { margin-top: 24px; padding: 16px; background: #070d18; border-radius: 8px; border: 1px solid #334155; text-align: left; font-family: monospace; font-size: 0.85rem; color: #4ade80; display: none; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Hello World! 👋</h1>
+    <p>This web page is running directly on your root domain. Click below to test the connection to your Railway PostgreSQL API.</p>
+    
+    <button id="fetchBtn" onclick="callApi()">Call Node.js API</button>
+
+    <div id="result" class="response-box"></div>
+  </div>
+
+  <script>
+    async function callApi() {
+      const btn = document.getElementById('fetchBtn');
+      const box = document.getElementById('result');
+      btn.innerText = 'Connecting...';
+      box.style.display = 'block';
+      box.innerText = 'Sending request to api.yourdomain.com/api/hello...';
+
+      try {
+        // REPLACE WITH YOUR ACTUAL SUBDOMAIN:
+        const response = await fetch('https://api.yourdomain.com/api/hello');
+        const data = await response.json();
+        btn.innerText = 'Call Again';
+        box.innerText = JSON.stringify(data, null, 2);
+      } catch (err) {
+        btn.innerText = 'Failed';
+        box.style.color = '#f87171';
+        box.innerText = 'Error calling API: ' + err.message;
+      }
+    }
+  </script>
+</body>
+</html>
